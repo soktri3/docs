@@ -33,12 +33,12 @@
           "required": false,
           "schema": {
             "type": "string",
+            "default": "open",
             "enum": [
               "open",
               "closed",
               "all"
-            ],
-            "default": "open"
+            ]
           }
         },
         {
@@ -66,13 +66,13 @@
           "required": false,
           "schema": {
             "type": "string",
+            "default": "created",
             "enum": [
               "created",
               "updated",
               "popularity",
               "long-running"
-            ],
-            "default": "created"
+            ]
           }
         },
         {
@@ -1429,6 +1429,15 @@
                           "enum": [
                             "enterprise",
                             "organization"
+                          ]
+                        },
+                        "access_source": {
+                          "description": "How the team's access to the repository was granted. This property is only\npresent when the team is returned in a repository context, such as\n`GET /repos/{owner}/{repo}/teams`.",
+                          "type": "string",
+                          "enum": [
+                            "direct",
+                            "organization",
+                            "enterprise"
                           ]
                         },
                         "organization_id": {
@@ -3430,6 +3439,52 @@
                       "commit_message"
                     ]
                   },
+                  "stack": {
+                    "title": "Pull Request Stack",
+                    "description": "The stack information associated with a pull request.",
+                    "type": [
+                      "object",
+                      "null"
+                    ],
+                    "properties": {
+                      "base": {
+                        "type": "object",
+                        "properties": {
+                          "ref": {
+                            "type": "string",
+                            "description": "The base ref of the stack this pull request belongs to."
+                          },
+                          "sha": {
+                            "type": "string",
+                            "description": "The base SHA of the stack this pull request belongs to."
+                          }
+                        },
+                        "required": [
+                          "ref",
+                          "sha"
+                        ]
+                      },
+                      "size": {
+                        "type": "integer",
+                        "description": "The total number of pull requests in the stack."
+                      },
+                      "position": {
+                        "type": "integer",
+                        "description": "The one-based position of this pull request within the stack, where 1 is the bottom of the stack."
+                      },
+                      "id": {
+                        "type": "integer",
+                        "description": "The ID of the stack that this pull request belongs to."
+                      },
+                      "number": {
+                        "type": "integer",
+                        "description": "The number of the stack that this pull request belongs to."
+                      }
+                    },
+                    "required": [
+                      "base"
+                    ]
+                  },
                   "draft": {
                     "description": "Indicates whether or not the pull request is a draft.",
                     "type": "boolean"
@@ -3682,27 +3737,6 @@
               "updated_at": "2011-01-26T19:01:12Z",
               "closed_at": "2011-01-26T19:01:12Z",
               "merged_at": "2011-01-26T19:01:12Z",
-              "merge_commit_sha": "e5bd3914e2e596debea16f433f57875b5b90bcd6",
-              "assignee": {
-                "login": "octocat",
-                "id": 1,
-                "node_id": "MDQ6VXNlcjE=",
-                "avatar_url": "https://github.com/images/error/octocat_happy.gif",
-                "gravatar_id": "",
-                "url": "https://api.github.com/users/octocat",
-                "html_url": "https://github.com/octocat",
-                "followers_url": "https://api.github.com/users/octocat/followers",
-                "following_url": "https://api.github.com/users/octocat/following{/other_user}",
-                "gists_url": "https://api.github.com/users/octocat/gists{/gist_id}",
-                "starred_url": "https://api.github.com/users/octocat/starred{/owner}{/repo}",
-                "subscriptions_url": "https://api.github.com/users/octocat/subscriptions",
-                "organizations_url": "https://api.github.com/users/octocat/orgs",
-                "repos_url": "https://api.github.com/users/octocat/repos",
-                "events_url": "https://api.github.com/users/octocat/events{/privacy}",
-                "received_events_url": "https://api.github.com/users/octocat/received_events",
-                "type": "User",
-                "site_admin": false
-              },
               "assignees": [
                 {
                   "login": "octocat",
@@ -6785,6 +6819,52 @@
                     "merge_method",
                     "commit_title",
                     "commit_message"
+                  ]
+                },
+                "stack": {
+                  "title": "Pull Request Stack",
+                  "description": "The stack information associated with a pull request.",
+                  "type": [
+                    "object",
+                    "null"
+                  ],
+                  "properties": {
+                    "base": {
+                      "type": "object",
+                      "properties": {
+                        "ref": {
+                          "type": "string",
+                          "description": "The base ref of the stack this pull request belongs to."
+                        },
+                        "sha": {
+                          "type": "string",
+                          "description": "The base SHA of the stack this pull request belongs to."
+                        }
+                      },
+                      "required": [
+                        "ref",
+                        "sha"
+                      ]
+                    },
+                    "size": {
+                      "type": "integer",
+                      "description": "The total number of pull requests in the stack."
+                    },
+                    "position": {
+                      "type": "integer",
+                      "description": "The one-based position of this pull request within the stack, where 1 is the bottom of the stack."
+                    },
+                    "id": {
+                      "type": "integer",
+                      "description": "The ID of the stack that this pull request belongs to."
+                    },
+                    "number": {
+                      "type": "integer",
+                      "description": "The number of the stack that this pull request belongs to."
+                    }
+                  },
+                  "required": [
+                    "base"
                   ]
                 },
                 "draft": {
@@ -7166,27 +7246,6 @@
               "updated_at": "2011-01-26T19:01:12Z",
               "closed_at": "2011-01-26T19:01:12Z",
               "merged_at": "2011-01-26T19:01:12Z",
-              "merge_commit_sha": "e5bd3914e2e596debea16f433f57875b5b90bcd6",
-              "assignee": {
-                "login": "octocat",
-                "id": 1,
-                "node_id": "MDQ6VXNlcjE=",
-                "avatar_url": "https://github.com/images/error/octocat_happy.gif",
-                "gravatar_id": "",
-                "url": "https://api.github.com/users/octocat",
-                "html_url": "https://github.com/octocat",
-                "followers_url": "https://api.github.com/users/octocat/followers",
-                "following_url": "https://api.github.com/users/octocat/following{/other_user}",
-                "gists_url": "https://api.github.com/users/octocat/gists{/gist_id}",
-                "starred_url": "https://api.github.com/users/octocat/starred{/owner}{/repo}",
-                "subscriptions_url": "https://api.github.com/users/octocat/subscriptions",
-                "organizations_url": "https://api.github.com/users/octocat/orgs",
-                "repos_url": "https://api.github.com/users/octocat/repos",
-                "events_url": "https://api.github.com/users/octocat/events{/privacy}",
-                "received_events_url": "https://api.github.com/users/octocat/received_events",
-                "type": "User",
-                "site_admin": false
-              },
               "assignees": [
                 {
                   "login": "octocat",
@@ -10269,6 +10328,52 @@
                     "merge_method",
                     "commit_title",
                     "commit_message"
+                  ]
+                },
+                "stack": {
+                  "title": "Pull Request Stack",
+                  "description": "The stack information associated with a pull request.",
+                  "type": [
+                    "object",
+                    "null"
+                  ],
+                  "properties": {
+                    "base": {
+                      "type": "object",
+                      "properties": {
+                        "ref": {
+                          "type": "string",
+                          "description": "The base ref of the stack this pull request belongs to."
+                        },
+                        "sha": {
+                          "type": "string",
+                          "description": "The base SHA of the stack this pull request belongs to."
+                        }
+                      },
+                      "required": [
+                        "ref",
+                        "sha"
+                      ]
+                    },
+                    "size": {
+                      "type": "integer",
+                      "description": "The total number of pull requests in the stack."
+                    },
+                    "position": {
+                      "type": "integer",
+                      "description": "The one-based position of this pull request within the stack, where 1 is the bottom of the stack."
+                    },
+                    "id": {
+                      "type": "integer",
+                      "description": "The ID of the stack that this pull request belongs to."
+                    },
+                    "number": {
+                      "type": "integer",
+                      "description": "The number of the stack that this pull request belongs to."
+                    }
+                  },
+                  "required": [
+                    "base"
                   ]
                 },
                 "draft": {
@@ -10703,27 +10808,6 @@
               "updated_at": "2011-01-26T19:01:12Z",
               "closed_at": "2011-01-26T19:01:12Z",
               "merged_at": "2011-01-26T19:01:12Z",
-              "merge_commit_sha": "e5bd3914e2e596debea16f433f57875b5b90bcd6",
-              "assignee": {
-                "login": "octocat",
-                "id": 1,
-                "node_id": "MDQ6VXNlcjE=",
-                "avatar_url": "https://github.com/images/error/octocat_happy.gif",
-                "gravatar_id": "",
-                "url": "https://api.github.com/users/octocat",
-                "html_url": "https://github.com/octocat",
-                "followers_url": "https://api.github.com/users/octocat/followers",
-                "following_url": "https://api.github.com/users/octocat/following{/other_user}",
-                "gists_url": "https://api.github.com/users/octocat/gists{/gist_id}",
-                "starred_url": "https://api.github.com/users/octocat/starred{/owner}{/repo}",
-                "subscriptions_url": "https://api.github.com/users/octocat/subscriptions",
-                "organizations_url": "https://api.github.com/users/octocat/orgs",
-                "repos_url": "https://api.github.com/users/octocat/repos",
-                "events_url": "https://api.github.com/users/octocat/events{/privacy}",
-                "received_events_url": "https://api.github.com/users/octocat/received_events",
-                "type": "User",
-                "site_admin": false
-              },
               "assignees": [
                 {
                   "login": "octocat",
@@ -13806,6 +13890,52 @@
                     "merge_method",
                     "commit_title",
                     "commit_message"
+                  ]
+                },
+                "stack": {
+                  "title": "Pull Request Stack",
+                  "description": "The stack information associated with a pull request.",
+                  "type": [
+                    "object",
+                    "null"
+                  ],
+                  "properties": {
+                    "base": {
+                      "type": "object",
+                      "properties": {
+                        "ref": {
+                          "type": "string",
+                          "description": "The base ref of the stack this pull request belongs to."
+                        },
+                        "sha": {
+                          "type": "string",
+                          "description": "The base SHA of the stack this pull request belongs to."
+                        }
+                      },
+                      "required": [
+                        "ref",
+                        "sha"
+                      ]
+                    },
+                    "size": {
+                      "type": "integer",
+                      "description": "The total number of pull requests in the stack."
+                    },
+                    "position": {
+                      "type": "integer",
+                      "description": "The one-based position of this pull request within the stack, where 1 is the bottom of the stack."
+                    },
+                    "id": {
+                      "type": "integer",
+                      "description": "The ID of the stack that this pull request belongs to."
+                    },
+                    "number": {
+                      "type": "integer",
+                      "description": "The number of the stack that this pull request belongs to."
+                    }
+                  },
+                  "required": [
+                    "base"
                   ]
                 },
                 "draft": {
@@ -15323,8 +15453,7 @@
           "in": "query",
           "required": false,
           "schema": {
-            "type": "string",
-            "format": "date-time"
+            "type": "string"
           }
         },
         {
@@ -15859,8 +15988,7 @@
           "in": "path",
           "required": true,
           "schema": {
-            "type": "integer",
-            "format": "int64"
+            "type": "integer"
           }
         }
       ],
@@ -16377,8 +16505,7 @@
           "in": "path",
           "required": true,
           "schema": {
-            "type": "integer",
-            "format": "int64"
+            "type": "integer"
           }
         }
       ],
@@ -16901,8 +17028,7 @@
           "in": "path",
           "required": true,
           "schema": {
-            "type": "integer",
-            "format": "int64"
+            "type": "integer"
           }
         }
       ],
@@ -16989,11 +17115,11 @@
           "required": false,
           "schema": {
             "type": "string",
+            "default": "created",
             "enum": [
               "created",
               "updated"
-            ],
-            "default": "created"
+            ]
           }
         },
         {
@@ -17015,8 +17141,7 @@
           "in": "query",
           "required": false,
           "schema": {
-            "type": "string",
-            "format": "date-time"
+            "type": "string"
           }
         },
         {
@@ -18158,8 +18283,7 @@
           "in": "path",
           "required": true,
           "schema": {
-            "type": "integer",
-            "format": "int64"
+            "type": "integer"
           }
         }
       ],
@@ -18952,6 +19076,15 @@
                         "enum": [
                           "enterprise",
                           "organization"
+                        ]
+                      },
+                      "access_source": {
+                        "description": "How the team's access to the repository was granted. This property is only\npresent when the team is returned in a repository context, such as\n`GET /repos/{owner}/{repo}/teams`.",
+                        "type": "string",
+                        "enum": [
+                          "direct",
+                          "organization",
+                          "enterprise"
                         ]
                       },
                       "organization_id": {
@@ -20522,6 +20655,15 @@
                           "organization"
                         ]
                       },
+                      "access_source": {
+                        "description": "How the team's access to the repository was granted. This property is only\npresent when the team is returned in a repository context, such as\n`GET /repos/{owner}/{repo}/teams`.",
+                        "type": "string",
+                        "enum": [
+                          "direct",
+                          "organization",
+                          "enterprise"
+                        ]
+                      },
                       "organization_id": {
                         "type": "integer",
                         "description": "Unique identifier of the organization to which this team belongs"
@@ -22521,6 +22663,52 @@
                     "commit_message"
                   ]
                 },
+                "stack": {
+                  "title": "Pull Request Stack",
+                  "description": "The stack information associated with a pull request.",
+                  "type": [
+                    "object",
+                    "null"
+                  ],
+                  "properties": {
+                    "base": {
+                      "type": "object",
+                      "properties": {
+                        "ref": {
+                          "type": "string",
+                          "description": "The base ref of the stack this pull request belongs to."
+                        },
+                        "sha": {
+                          "type": "string",
+                          "description": "The base SHA of the stack this pull request belongs to."
+                        }
+                      },
+                      "required": [
+                        "ref",
+                        "sha"
+                      ]
+                    },
+                    "size": {
+                      "type": "integer",
+                      "description": "The total number of pull requests in the stack."
+                    },
+                    "position": {
+                      "type": "integer",
+                      "description": "The one-based position of this pull request within the stack, where 1 is the bottom of the stack."
+                    },
+                    "id": {
+                      "type": "integer",
+                      "description": "The ID of the stack that this pull request belongs to."
+                    },
+                    "number": {
+                      "type": "integer",
+                      "description": "The number of the stack that this pull request belongs to."
+                    }
+                  },
+                  "required": [
+                    "base"
+                  ]
+                },
                 "draft": {
                   "description": "Indicates whether or not the pull request is a draft.",
                   "type": "boolean"
@@ -22754,27 +22942,6 @@
               "updated_at": "2011-01-26T19:01:12Z",
               "closed_at": "2011-01-26T19:01:12Z",
               "merged_at": "2011-01-26T19:01:12Z",
-              "merge_commit_sha": "e5bd3914e2e596debea16f433f57875b5b90bcd6",
-              "assignee": {
-                "login": "octocat",
-                "id": 1,
-                "node_id": "MDQ6VXNlcjE=",
-                "avatar_url": "https://github.com/images/error/octocat_happy.gif",
-                "gravatar_id": "",
-                "url": "https://api.github.com/users/octocat",
-                "html_url": "https://github.com/octocat",
-                "followers_url": "https://api.github.com/users/octocat/followers",
-                "following_url": "https://api.github.com/users/octocat/following{/other_user}",
-                "gists_url": "https://api.github.com/users/octocat/gists{/gist_id}",
-                "starred_url": "https://api.github.com/users/octocat/starred{/owner}{/repo}",
-                "subscriptions_url": "https://api.github.com/users/octocat/subscriptions",
-                "organizations_url": "https://api.github.com/users/octocat/orgs",
-                "repos_url": "https://api.github.com/users/octocat/repos",
-                "events_url": "https://api.github.com/users/octocat/events{/privacy}",
-                "received_events_url": "https://api.github.com/users/octocat/received_events",
-                "type": "User",
-                "site_admin": false
-              },
               "assignees": [
                 {
                   "login": "octocat",
@@ -23967,6 +24134,15 @@
                           "organization"
                         ]
                       },
+                      "access_source": {
+                        "description": "How the team's access to the repository was granted. This property is only\npresent when the team is returned in a repository context, such as\n`GET /repos/{owner}/{repo}/teams`.",
+                        "type": "string",
+                        "enum": [
+                          "direct",
+                          "organization",
+                          "enterprise"
+                        ]
+                      },
                       "organization_id": {
                         "type": "integer",
                         "description": "Unique identifier of the organization to which this team belongs"
@@ -25964,6 +26140,52 @@
                     "merge_method",
                     "commit_title",
                     "commit_message"
+                  ]
+                },
+                "stack": {
+                  "title": "Pull Request Stack",
+                  "description": "The stack information associated with a pull request.",
+                  "type": [
+                    "object",
+                    "null"
+                  ],
+                  "properties": {
+                    "base": {
+                      "type": "object",
+                      "properties": {
+                        "ref": {
+                          "type": "string",
+                          "description": "The base ref of the stack this pull request belongs to."
+                        },
+                        "sha": {
+                          "type": "string",
+                          "description": "The base SHA of the stack this pull request belongs to."
+                        }
+                      },
+                      "required": [
+                        "ref",
+                        "sha"
+                      ]
+                    },
+                    "size": {
+                      "type": "integer",
+                      "description": "The total number of pull requests in the stack."
+                    },
+                    "position": {
+                      "type": "integer",
+                      "description": "The one-based position of this pull request within the stack, where 1 is the bottom of the stack."
+                    },
+                    "id": {
+                      "type": "integer",
+                      "description": "The ID of the stack that this pull request belongs to."
+                    },
+                    "number": {
+                      "type": "integer",
+                      "description": "The number of the stack that this pull request belongs to."
+                    }
+                  },
+                  "required": [
+                    "base"
                   ]
                 },
                 "draft": {

@@ -24,7 +24,7 @@
   jetbrains: true
 
 - name: Claude Opus 4.5
-  dotcom: true
+  dotcom: false
   cli: true
   vscode: true
   vs: true
@@ -41,16 +41,43 @@
   xcode: true
   jetbrains: true
 
-- name: Claude Opus 4.6 (fast mode) (preview)
+- name: Claude Opus 4.7
+  dotcom: true
+  cli: true
+  vscode: true
+  vs: true
+  eclipse: true
+  xcode: true
+  jetbrains: true
+
+- name: Claude Opus 4.8
+  dotcom: true
+  cli: true
+  vscode: true
+  vs: true
+  eclipse: true
+  xcode: true
+  jetbrains: true
+
+- name: Claude Opus 4.8 (fast mode) (preview)
   dotcom: false
   cli: true
   vscode: true
-  vs: false
-  eclipse: false
-  xcode: false
-  jetbrains: false
+  vs: true
+  eclipse: true
+  xcode: true
+  jetbrains: true
 
-- name: Claude Sonnet 4
+- name: Claude Opus 5
+  dotcom: true
+  cli: true
+  vscode: true
+  vs: true
+  eclipse: true
+  xcode: true
+  jetbrains: true
+
+- name: Claude Fable 5
   dotcom: true
   cli: true
   vscode: true
@@ -77,25 +104,7 @@
   xcode: false
   jetbrains: false
 
-- name: Gemini 2.5 Pro
-  dotcom: true
-  cli: false
-  vscode: true
-  vs: true
-  eclipse: true
-  xcode: true
-  jetbrains: true
-
-- name: Gemini 3 Flash
-  dotcom: true
-  cli: false
-  vscode: true
-  vs: true
-  eclipse: true
-  xcode: true
-  jetbrains: true
-
-- name: Gemini 3 Pro
+- name: Claude Sonnet 5
   dotcom: true
   cli: true
   vscode: true
@@ -104,8 +113,8 @@
   xcode: true
   jetbrains: true
 
-- name: Gemini 3.1 Pro
-  dotcom: true
+- name: Gemini 2.5 Pro
+  dotcom: false
   cli: false
   vscode: true
   vs: true
@@ -113,7 +122,43 @@
   xcode: true
   jetbrains: true
 
-- name: GPT-4.1
+- name: Gemini 3 Flash
+  dotcom: false
+  cli: false
+  vscode: true
+  vs: true
+  eclipse: true
+  xcode: true
+  jetbrains: true
+
+- name: Gemini 3.1 Pro
+  dotcom: false
+  cli: true
+  vscode: true
+  vs: true
+  eclipse: true
+  xcode: true
+  jetbrains: true
+
+- name: Gemini 3.5 Flash
+  dotcom: false
+  cli: true
+  vscode: true
+  vs: true
+  eclipse: true
+  xcode: true
+  jetbrains: true
+
+- name: Gemini 3.6 Flash
+  dotcom: false
+  cli: true
+  vscode: true
+  vs: true
+  eclipse: true
+  xcode: true
+  jetbrains: true
+
+- name: MAI-Code-1-Flash
   dotcom: true
   cli: true
   vscode: true
@@ -123,61 +168,7 @@
   jetbrains: true
 
 - name: GPT-5 mini
-  dotcom: true
-  cli: true
-  vscode: true
-  vs: true
-  eclipse: true
-  xcode: true
-  jetbrains: true
-
-- name: GPT-5.1
-  dotcom: true
-  cli: true
-  vscode: true
-  vs: true
-  eclipse: true
-  xcode: true
-  jetbrains: true
-
-- name: GPT-5.1-Codex
   dotcom: false
-  cli: true
-  vscode: true
-  vs: false
-  eclipse: true
-  xcode: true
-  jetbrains: true
-
-- name: GPT-5.1-Codex-Mini
-  dotcom: false
-  cli: true
-  vscode: true
-  vs: false
-  eclipse: true
-  xcode: true
-  jetbrains: true
-
-- name: GPT-5.1-Codex-Max
-  dotcom: true
-  cli: true
-  vscode: true
-  vs: true
-  eclipse: true
-  xcode: true
-  jetbrains: true
-
-- name: GPT-5.2
-  dotcom: true
-  cli: true
-  vscode: true
-  vs: true
-  eclipse: true
-  xcode: true
-  jetbrains: true
-
-- name: GPT-5.2-Codex
-  dotcom: true
   cli: true
   vscode: true
   vs: true
@@ -212,25 +203,61 @@
   xcode: true
   jetbrains: true
 
-- name: Grok Code Fast 1
-  dotcom: true
+- name: GPT-5.4 nano
+  dotcom: false
   cli: false
+  vscode: false
+  vs: false
+  eclipse: false
+  xcode: false
+  jetbrains: false
+
+- name: GPT-5.5
+  dotcom: true
+  cli: true
   vscode: true
   vs: true
   eclipse: true
   xcode: true
   jetbrains: true
 
-- name: Raptor mini
-  dotcom: false
-  cli: false
+- name: GPT-5.6 Luna
+  dotcom: true
+  cli: true
   vscode: true
-  vs: false
+  vs: true
   eclipse: false
   xcode: false
   jetbrains: false
 
-- name: Goldeneye
+- name: GPT-5.6 Sol
+  dotcom: true
+  cli: true
+  vscode: true
+  vs: true
+  eclipse: false
+  xcode: false
+  jetbrains: false
+
+- name: GPT-5.6 Terra
+  dotcom: true
+  cli: true
+  vscode: true
+  vs: true
+  eclipse: false
+  xcode: false
+  jetbrains: false
+
+- name: Kimi K2.7 Code
+  dotcom: true
+  cli: true
+  vscode: true
+  vs: true
+  eclipse: false
+  xcode: false
+  jetbrains: true
+
+- name: Raptor mini
   dotcom: false
   cli: false
   vscode: true

@@ -1,5 +1,4 @@
 import { useRouter } from 'next/router'
-import cx from 'classnames'
 
 import { useTocLandingContext } from '@/frame/components/context/TocLandingContext'
 import { useTranslation } from '@/languages/components/useTranslation'
@@ -11,10 +10,8 @@ import { ArticleList } from '@/landings/components/ArticleList'
 import { ArticleGridLayout } from '@/frame/components/article/ArticleGridLayout'
 import { PermissionsStatement } from '@/frame/components/ui/PermissionsStatement'
 import { Lead } from '@/frame/components/ui/Lead'
-import { LearningTrackNav } from '@/learning-track/components/article/LearningTrackNav'
 import { ClientSideRedirects } from '@/rest/components/ClientSideRedirects'
 import { RestRedirect } from '@/rest/components/RestRedirect'
-import { Breadcrumbs } from '@/frame/components/page-header/Breadcrumbs'
 import { UtmPreserver } from '@/frame/components/UtmPreserver'
 
 export const TocLanding = () => {
@@ -27,7 +24,7 @@ export const TocLanding = () => {
     variant,
     featuredLinks,
     renderedPage,
-    currentLearningTrack,
+    renderedPageHast,
     permissions,
   } = useTocLandingContext()
   const { t } = useTranslation('toc')
@@ -41,9 +38,6 @@ export const TocLanding = () => {
       <ClientSideRedirects />
 
       <div className="container-xl px-3 px-md-6 my-4">
-        <div className={cx('d-none d-xl-block mt-3 mr-auto width-full')}>
-          <Breadcrumbs />
-        </div>
         <ArticleGridLayout>
           <ArticleTitle>{title}</ArticleTitle>
 
@@ -71,21 +65,17 @@ export const TocLanding = () => {
               </div>
             )}
 
-            {renderedPage && (
+            {(renderedPage || renderedPageHast) && (
               <div id="article-contents" className="mb-5">
-                <MarkdownContent>{renderedPage}</MarkdownContent>
+                <MarkdownContent hast={renderedPageHast ?? undefined}>
+                  {renderedPage}
+                </MarkdownContent>
               </div>
             )}
 
             <TableOfContents items={tocItems} variant={variant} />
           </div>
         </ArticleGridLayout>
-
-        {currentLearningTrack?.trackName ? (
-          <div className="mt-4">
-            <LearningTrackNav track={currentLearningTrack} />
-          </div>
-        ) : null}
       </div>
     </DefaultLayout>
   )

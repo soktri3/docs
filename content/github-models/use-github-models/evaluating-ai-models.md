@@ -36,7 +36,7 @@ You want to:
 
 ## Prompt testing in the Playground
 
-To familiarize yourself with how to create and manage prompts in {% data variables.product.prodname_github_models %}, see [Testing a prompt in the Playground](/github-models/use-github-models/optimizing-your-ai-powered-app-with-github-models#testing-a-prompt-in-the-playground).
+To familiarize yourself with how to create and manage prompts in {% data variables.product.prodname_github_models %}, see [Testing a prompt in the Playground](/github-models/use-github-models/optimizing-your-ai-powered-app-with-github-models).
 
 The Playground lets you compare models side by side, adjust their parameters, and test prompt variations.
 
@@ -271,4 +271,4 @@ Committing your prompt configuration makes it easy to reuse, collaborate, and it
 ## Further reading
 
 * [AUTOTITLE](/github-models/use-github-models/storing-prompts-in-github-repositories)
-* [AUTOTITLE](/github-models/use-github-models/integrating-ai-models-into-your-development-workflow)
+* [AUTOTITLE](/copilot/how-tos/copilot-on-github/set-up-copilot/configure-access-to-ai-models)
